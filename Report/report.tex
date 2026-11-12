@@ -189,18 +189,18 @@
 \toprule
 Field & Your entry \\
 \midrule
-Paper & [Author(s) (year), ``Title,'' \textit{Journal}, volume(issue), pages. DOI] \\
-Replication package & [Link to the replication package on, e.g., Zenodo, Harvard Dataverse] \\
-Additional data sources & [Link and access date to any additional data sources] \\
-Outcome ($Y$) & \\
-Treatment or variable of interest ($X$) & \\
-Unit of observation & [e.g.\ worker, firm, county-year] \\
-Setting and period & [country or market, sample years] \\
-Comparison & [who is compared with whom] \\
-Main method & [OLS / panel methods / IV-2SLS / combination] \\
-Result replicated & [e.g.\ Table 2, column 3; Figures 1 and 3] \\
-Software and version & [e.g.\ R 4.4, Stata 18, Python 3.12] \\
-Code & [Repository link or name of the code folder] \\
+Paper & Mian, A., Sufi, A., \& Verner, E. (2017), ``Household Debt and Business Cycles Worldwide,'' \textit{Quarterly Journal of Economics}, 132(4), 1755--1817. doi:10.1093/qje/qjx017 \\
+Replication package & \url{https://doi.org/10.7910/DVN/FEDKGY} (Harvard Dataverse, CC0) \\
+Additional data sources & IMF Global Debt Database (Sep 2025) and World Economic Outlook (Oct 2026), \url{https://www.imf.org/external/datamapper/}; accessed [date in \texttt{data/raw/imf\_download\_log.txt}] \\
+Outcome ($Y$) & real GDP growth from $t$ to $t+3$ ($100\times$ change in log real GDP) \\
+Treatment or variable of interest ($X$) & change in household debt to GDP from $t-4$ to $t-1$ (pp of GDP) \\
+Unit of observation & country-year \\
+Setting and period & 30 advanced and emerging economies; regression years 1964--2009 (data 1960--2012) \\
+Comparison & within country: years after larger vs.\ smaller household debt expansions in the same country \\
+Main method & panel data: OLS with country fixed effects; IV for the credit-supply cases (Table VII) \\
+Result replicated & Table III, columns 1--5 (main: column 4); Figure III; Table VII \\
+Software and version & R 4.3 (haven, sandwich, AER, ggplot2, jsonlite); authors used Stata (\texttt{xtivreg2}) \\
+Code & \url{https://github.com/ugobuzzacchino/msv-replication}, folder \texttt{Replication/} \\
 \bottomrule
 \end{tabularx}}
 
@@ -214,15 +214,15 @@ Code & [Repository link or name of the code folder] \\
 \toprule
 Role & Name in paper & Name in dataset & Definition and unit \\
 \midrule
-Outcome ($Y$) & & & \\
-Variable of interest ($X$) & & & \\
-Instrument ($Z$), if IV & & & \\
-Main controls ($W$) & & & \\
+Outcome ($Y$) & $\Delta_3 y_{it+3}$ & \texttt{lnGDP\_Fd3} & $100\times(\ln Y_{t+3}-\ln Y_t)$, real GDP, pp \\
+Variable of interest ($X$) & $\Delta_3 d^{HH}_{it-1}$ & \texttt{L1D3HHD\_GDP} & household debt/GDP at $t-1$ minus $t-4$, pp of GDP (BIS data) \\
+Instrument ($Z$), if IV & $\Delta spr$ (Table VII only) & \texttt{spr\_r\_q4}; \texttt{ih\_ig10} & change in real sovereign spread over the US 1996--99 (Eurozone); change in mortgage--sovereign spread 2000--04 \\
+Main controls ($W$) & $\Delta_3 d^{F}_{it-1}$; $\alpha_i$; lags of $\Delta y$ & \texttt{L1D3NFD\_GDP}; country dummies; \texttt{L}$k$\texttt{lnGDP\_d1}, $k=1,2,3$ & firm debt/GDP change $t-4$ to $t-1$; country fixed effects; GDP growth in $t-1$, $t-2$, $t-3$ (col.\ 5) \\
 \bottomrule
 \end{tabularx}}
 
 \medskip\noindent
-Sample: [N] observations, [number] units, [number] periods.
+Sample: 695 observations, 30 countries, up to 46 years (1964--2009), unbalanced panel.
 
 \subsection{Reconciling differences}
 
@@ -233,14 +233,14 @@ Importantly, here you do not have to check everything. In the main text, please 
 \toprule
 Possible source & What we checked & Effect on $\beta$ \\
 \midrule
-Data version & & \\
-Sample restrictions and missing values & & \\
-Construction of variables (definitions, deflators, logs of zero) & & \\
-Sample weights & & \\
-Fixed effects and dropped singletons & & \\
-Standard errors (clustering, small-sample corrections) & & \\
-Software defaults (Stata, R, Python) & & \\
-Other (specify) & & \\
+Data version & authors' own file; MD5 identical to Dataverse & none \\
+Sample restrictions and missing values & authors' flag \texttt{mainsmp1}$=1$, firm debt non-missing; N $=695$ & none \\
+Construction of variables (definitions, deflators, logs of zero) & variables used as built by the authors & none \\
+Sample weights & no weights in the paper & none \\
+Fixed effects and dropped singletons & country dummies in \texttt{lm()} $=$ within estimator; no singletons & none ($-0.337$ vs.\ $-0.34$) \\
+Standard errors (clustering, small-sample corrections) & two-way cluster by country and year, no small-sample correction (as \texttt{xtivreg2}); R's default correction would give slightly larger SEs & SE identical (0.077) \\
+Software defaults (Stata, R, Python) & Stata \texttt{lowess} (bandwidth 0.8, no robustness iterations) $=$ R \texttt{lowess(f = 0.8, iter = 0)} & figure only \\
+Other (specify) & Figure III: lowess fitted on all observations (705 points vs.\ 695); Table VII Panel A: control $\Delta_{02-07}y$ not $\times100$ in the do-file & control's scale only; $\beta_{HH}$ unaffected \\
 \bottomrule
 \end{tabularx}}
 
@@ -267,13 +267,13 @@ Other (specify) & & & & \\
 
 \subsection{Reproducibility checklist}
 
-\begin{itemize}[label=$\square$, leftmargin=*, itemsep=2pt]
+\begin{itemize}[label=$\boxtimes$, leftmargin=*, itemsep=2pt]
   \item A README file describes the folder structure, the software and package versions, and the order in which the scripts are run.
   \item One master script runs the whole analysis, starting from the raw data.
   \item The raw data are not modified; all cleaning is done in code.
   \item The code only uses relative file paths.
   \item Every table and figure in the report is produced by a script.
-  \item Random seeds are set wherever results depend on simulation or bootstrapping.
+  \item Random seeds are set wherever results depend on simulation or bootstrapping. (No step uses random numbers.)
 \end{itemize}
 
 \textit{Use of AI tools (optional).} [Two or three sentences on how you used AI
