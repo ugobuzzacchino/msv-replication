@@ -64,11 +64,11 @@ saveRDS(est, "data/clean/imf_panel.rds")
 
 # ---- 4. Same regression on different periods ---------------------------------
 covid <- est$year %in% 2017:2019        # 3-year growth window contains 2020
-samples <- list(
-  "1979--2009 (paper's period)"           = est$year <= 2009,
-  "2010--2022 (new)"                      = est$year >= 2010,
-  "2010--2022, without COVID windows"     = est$year >= 2010 & !covid,
-  "All years"                             = rep(TRUE, nrow(est))
+samples <- list(                         # short names: they become table headers
+  "1979--2009"          = est$year <= 2009,                 # paper's period
+  "2010--2022"          = est$year >= 2010,                 # new years
+  "2010--22, no COVID"  = est$year >= 2010 & !covid,        # without windows containing 2020
+  "All years"           = rep(TRUE, nrow(est))
 )
 models <- lapply(samples, function(keep) lm(y_Fd3 ~ dHH_L1D3 + dF_L1D3 + country, data = est[keep, ]))
 res    <- lapply(models, function(m) coef_info(m, vcov_twoway(m), c("dHH_L1D3", "dF_L1D3")))
