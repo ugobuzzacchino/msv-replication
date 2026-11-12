@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Course material from OLAT (not ours to share)
+Assignment/
+
+# Journal and working-paper PDFs (copyrighted); links are listed in Paper/README.md
+Paper/**/*.pdf
+Paper/*.docx
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+Replication/data/clean/
+
+# LaTeX build files (the final PDF is uploaded to OLAT, not stored here)
+Report/*.aux
+Report/*.log
+Report/*.out
+Report/*.toc
+Report/*.synctex.gz
+Report/*.fdb_latexmk
+Report/*.fls
+Report/*.pdf
