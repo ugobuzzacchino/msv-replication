@@ -152,7 +152,7 @@ Backups: Becker & Woessmann (2009, QJE) "Was Weber Wrong?" (IV, distance to Witt
 
 ## GitHub (decided 12 Nov 2026)
 
-- One **private** repo for the whole folder (PS3 and PS4), owned by Ugo (GitHub username `ugobuzzacchino`); synced with **GitHub Desktop**. Emanuele and Maxime invited as collaborators; TAs invited before submission.
+- One **private** repo for the whole folder (PS3 and PS4), owned by Ugo (GitHub username `ugobuzzacchino`): **https://github.com/ugobuzzacchino/msv-replication** (published 12 Nov 2026); synced with **GitHub Desktop**. Emanuele and Maxime invited as collaborators; TAs invited before submission.
 - `.gitignore` keeps out `Assignment/` (course material), PDFs in `Paper/`, `Replication/data/clean/`, LaTeX build files and `.DS_Store`. Root `README.md` describes the repo.
 - Claude does not run git in this folder (the shell cannot delete files, which breaks git); the group commits and pushes with GitHub Desktop.
 - PS4 hosting: GitHub Pages from a **private** repo needs GitHub Pro (free with the GitHub Student Developer Pack); otherwise use Streamlit Community Cloud or Vercel (both free from private repos), or make the repo public at submission.
