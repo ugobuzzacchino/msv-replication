@@ -18,7 +18,8 @@ source("code/01_clean.R")       # raw data -> data/clean/msv_annual.rds
 source("code/02_main.R")        # Table 3 -> output/tables/table3.tex
 source("code/03_figures.R")     # Figure 3 -> output/figures/
 source("code/04_iv.R")          # Table 7 (IV) -> output/tables/
-source("code/05_extension.R")   # extension (to do)
+source("code/05_extension.R")   # extension: IMF data to 2025 -> output/tables/
+source("code/06_critical.R")    # critical evaluation: OVB and fixed effects -> output/tables/
 
 # Copy all tables and figures into the report folder, so report.tex can use
 # \input{tables/...} and \includegraphics{figures/...} (also works on Overleaf).

@@ -60,6 +60,7 @@ panel$CountryCode <- panel$countrycode                     # name used by vcov_t
 
 est <- subset(panel, !is.na(y_Fd3) & !is.na(dHH_L1D3) & !is.na(dF_L1D3))
 est$country <- factor(est$countrycode)
+est$yr      <- factor(est$year)
 saveRDS(est, "data/clean/imf_panel.rds")
 
 # ---- 4. Same regression on different periods ---------------------------------
@@ -70,14 +71,26 @@ samples <- list(                         # short names: they become table header
   "2010--22, no COVID"  = est$year >= 2010 & !covid,        # without windows containing 2020
   "All years"           = rep(TRUE, nrow(est))
 )
-models <- lapply(samples, function(keep) lm(y_Fd3 ~ dHH_L1D3 + dF_L1D3 + country, data = est[keep, ]))
+# Columns 1-4: country FE (as Table 3, col. 4). Columns 5-6: country + year FE.
+# Year FE absorb shocks common to all countries in a year (e.g. COVID), so
+# they are a less arbitrary way to deal with COVID than dropping years.
+fml_fe   <- y_Fd3 ~ dHH_L1D3 + dF_L1D3 + country
+fml_twfe <- y_Fd3 ~ dHH_L1D3 + dF_L1D3 + country + yr
+# fit_lm() keeps the subsample attached to the model, so that the clustered
+# standard errors (vcovCL) can find the country and year of each observation.
+fit_lm <- function(fml, df) { environment(fml) <- environment(); lm(fml, data = df) }
+models <- c(lapply(samples, function(keep) fit_lm(fml_fe, est[keep, ])),
+            list("1979--2009 " = fit_lm(fml_twfe, est[samples[[1]], ]),
+                 "2010--2022 " = fit_lm(fml_twfe, est[samples[[2]], ])))
+sample_rows <- c(samples, samples[1:2])
 res    <- lapply(models, function(m) coef_info(m, vcov_twoway(m), c("dHH_L1D3", "dF_L1D3")))
 
 labels <- c(dHH_L1D3 = "$\\Delta_3 d^{HH}_{it-1}$", dF_L1D3 = "$\\Delta_3 d^{F}_{it-1}$")
 extra <- list(
-  "Sample (years $t$)"    = names(samples),
+  "Sample (years $t$)"    = trimws(names(models)),
   "Country fixed effects" = rep("\\checkmark", length(models)),
-  "Countries"             = sapply(seq_along(models), function(j) length(unique(est$countrycode[samples[[j]]]))),
+  "Year fixed effects"    = c("", "", "", "", "\\checkmark", "\\checkmark"),
+  "Countries"             = sapply(seq_along(models), function(j) length(unique(est$countrycode[sample_rows[[j]]]))),
   "Observations"          = sapply(models, nobs)
 )
 write_tex_table(res, labels, extra, "output/tables/extension_imf.tex")
@@ -85,5 +98,6 @@ write_tex_table(res, labels, extra, "output/tables/extension_imf.tex")
 cat("\n05_extension: output/tables/extension_imf.tex\n")
 for (j in seq_along(models)) {
   r <- res[[j]][1, ]
-  cat(sprintf("  %-36s N = %4d   b_HH = %6.3f (SE %.3f)\n", names(samples)[j], nobs(models[[j]]), r$b, r$se))
+  cat(sprintf("  (%d) %-22s %-8s N = %4d   b_HH = %6.3f (SE %.3f)\n", j, trimws(names(models)[j]),
+              ifelse(j >= 5, "+ yearFE", ""), nobs(models[[j]]), r$b, r$se))
 }
