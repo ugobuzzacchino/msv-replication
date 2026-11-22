@@ -9,7 +9,7 @@ Authors' replication package: https://doi.org/10.7910/DVN/FEDKGY (CC0)
 | Folder | Content | Deadline |
 |---|---|---|
 | `Replication/` | Data and R code; run `00_master.R` (see `Replication/README.md`) | PS3: 30 Nov 2026 |
-| `Report/` | LaTeX report (`report.tex`); tables and figures are copied in by `00_master.R` | PS3: 30 Nov 2026 |
+| `Report/` | Word report (`report.docx`); tables and figures are copied in by `00_master.R` | PS3: 30 Nov 2026 |
 | `Website/` | Interactive website | PS4: 14 Dec 2026 |
 | `Paper/` | Links to the paper and documentation (PDFs not stored in the repo) | |
 
