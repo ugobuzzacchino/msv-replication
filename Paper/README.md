@@ -16,7 +16,7 @@ Mian, A., Sufi, A., & Verner, E. (2017). Household Debt and Business Cycles Worl
 
 | Document | Link | File name | Used for |
 |---|---|---|---|
-| Authors' replication package | https://doi.org/10.7910/DVN/FEDKGY | — | Data and Stata code, copied to `../Replication/data/raw/` and `../Replication/original_code/` |
+| Authors' replication package | https://doi.org/10.7910/DVN/FEDKGY | — | Data copied to `../Replication/data/raw/`; the Stata code is not included in this repository (used as a reference only) |
 | Authors' replication README | same link (`Readme_ReplicationDataforMSVQJE2017.docx`) | `Readme_ReplicationDataforMSVQJE2017.docx` | Variable and sample definitions (Worksheet A.3) |
 
 ## Related work used in the report
