@@ -23,3 +23,6 @@ Report/*.synctex.gz
 Report/*.fdb_latexmk
 Report/*.fls
 Report/*.pdf
+
+# Working notes (not part of the replication package)
+CLAUDE.md

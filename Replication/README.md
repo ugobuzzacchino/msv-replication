@@ -42,10 +42,8 @@ All paths are relative to this folder. No script uses random numbers, so no seed
 | File | Source | MD5 (matches Harvard Dataverse) |
 |---|---|---|
 | `data/raw/masterdata_annual.dta` | Replication package, Harvard Dataverse, doi:10.7910/DVN/FEDKGY (CC0) | `c20835be57566f115026e7c546a80476` |
-| `data/raw/VAR3_levels_fixedeffects_IVprctiles.csv` | same | `52066643889a15032942bf2bc9ea12d5` |
-| `data/raw/VAR3_lnGDPd1_D1HHDGDP_D1NFDGDP.csv` | same | `76ec30018a9c029503d3fdc818ba5524` |
 
-The two VAR files are only needed for the paper's VAR section, which we do not replicate. The authors' code (Stata do-file `MSV_TablesFigures_20170306.do`) is not included in this repository; we used it only as a reference. It is in the authors' replication package: https://doi.org/10.7910/DVN/FEDKGY. The package also contains Matlab files for the VARs and a README (.docx); we did not copy them.
+The authors' code (Stata do-file `MSV_TablesFigures_20170306.do`) is not included in this repository; we used it only as a reference. It is in the authors' replication package: https://doi.org/10.7910/DVN/FEDKGY. The package also contains Matlab files for the VARs and a README (.docx); we did not copy them.
 
 Check the files with `md5 data/raw/*` (Mac) or `md5sum data/raw/*` (Linux).
 
