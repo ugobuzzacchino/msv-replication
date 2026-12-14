@@ -357,7 +357,7 @@
     <div class="cards">
       <div class="card">
         <h3>House prices?</h3>
-        <p>Holding them constant: −0.305 → −0.243. They explain about a fifth; the rest remains.</p>
+        <p>Holding them constant: −0.305 → −0.243. They explain at most a fifth; the rest remains.</p>
       </div>
       <div class="card">
         <h3>World-wide shocks?</h3>
@@ -386,7 +386,7 @@
   <div class="wrap">
     <span class="section-number">6 · TEST YOURSELF</span>
     <h2>Three exam-style questions</h2>
-    <p>In the style of the Empirical Methods exam, from easy to hard.</p>
+    <p>In the style of the Empirical Methods exam, from easy to hard. Try each part yourself before you open the answer.</p>
 
     <!-- Question 1 -->
     <article class="question">
@@ -394,7 +394,7 @@
       <h3>Reading the main result</h3>
       <p>For country \(i\) and year \(t\), the authors estimate:</p>
       $$\Delta_3 y_{i,t+3} = \alpha_i + \beta_{HH}\,\Delta_3 d^{HH}_{i,t-1} + \beta_{F}\,\Delta_3 d^{F}_{i,t-1} + \varepsilon_{it}$$
-      <p>In this equation: \(\Delta_3 y\) is real GDP growth from \(t\) to \(t+3\) (in percent), \(\alpha_i\) are country fixed effects, and \(\Delta_3 d\) is the change in household (HH) or firm (F) debt to GDP from \(t-4\) to \(t-1\) (in points). Standard errors are clustered by country and by year.</p>
+      <p>In this equation, \(\Delta_3 y\) is real GDP growth from \(t\) to \(t+3\) (in %), \(\alpha_i\) are country fixed effects, and \(\Delta_3 d\) is the change in household (HH) or firm (F) debt to GDP from \(t-4\) to \(t-1\) (in percentage points, pp). Standard errors are clustered by country and by year.</p>
       <div class="table-wrap"><table class="data">
         <thead><tr><th>Coefficient</th><th>Estimate</th><th>Standard error</th></tr></thead>
         <tbody>
@@ -402,33 +402,33 @@
           <tr><td>Firm debt</td><td>−0.041</td><td>0.035</td></tr>
         </tbody>
       </table></div>
-      <p>With 695 observations and 30 countries, the standard deviation of the household debt change is 6.2 points, and mean three-year growth is 8.4%.</p>
+      <p>The sample has 695 observations from 30 countries. The household debt change has a standard deviation of 6.2 pp, and mean three-year growth is 8.4%. A test of \(\beta_{HH} = \beta_F\) gives a p-value of 0.002.</p>
       <ol class="parts">
         <li><span class="part-label">(a)</span> Interpret the household coefficient. Is it significant at 5%?
           <details class="answer"><summary>Show answer</summary>
-            <p>By holding the firm-debt change and the country's average growth constant, a 1 point larger rise in household debt to GDP goes with 0.34 points lower GDP growth over the next three years.</p>
+            <p>Holding the firm-debt change and the country's average growth constant, a 1 pp larger rise in household debt to GDP predicts 0.34 pp lower GDP growth over the next three years.</p>
             $$t = \frac{-0.337}{0.078} \approx -4.3$$
             $$|t| > 1.96$$
-            <p>It is significant at 5% (and at 1%).</p>
+            <p>It is significant at 5% (and even at 1%, since \(|t| > 2.58\)).</p>
           </details>
         </li>
         <li><span class="part-label">(b)</span> Is the effect economically large?
           <details class="answer"><summary>Show answer</summary>
-            <p>Yes. A one-standard-deviation rise in household debt predicts:</p>
-            $$-0.337 \times 6.2 \approx -2.1$$
-            <p>That is about a quarter of average three-year growth. For a large boom like Ireland's (+35 points), the prediction is about −11.8 points.</p>
+            <p>Yes. A one-standard-deviation rise in household debt (6.2 pp) predicts a change in three-year GDP growth of:</p>
+            $$-0.337 \times 6.2 \approx -2.1 \text{ pp}$$
+            <p>This is about a quarter of average three-year growth (8.4%). For a large boom such as Ireland's (+35 pp), the predicted change is about −11.8 pp.</p>
           </details>
         </li>
-        <li><span class="part-label">(c)</span> The firm coefficient is small and not significant. Does firm debt not matter?
+        <li><span class="part-label">(c)</span> The firm coefficient is small and not significant. Does this mean that firm debt does not matter?
           <details class="answer"><summary>Show answer</summary>
-            <p>No. “Not significant” does not mean “zero”. The 95% interval is:</p>
+            <p>No. Not rejecting \(\beta_F = 0\) does not mean that \(\beta_F = 0\). The 95% confidence interval for \(\beta_F\) is:</p>
             $$-0.041 \pm 1.96 \times 0.035 = [-0.11,\ 0.03]$$
-            <p>It still allows small negative effects. The data do show that household debt predicts growth more strongly than firm debt: the test of equal coefficients rejects (p = 0.002).</p>
+            <p>The interval contains zero but also small negative effects, so firm debt may still lower growth slightly. What the data do show is that household debt predicts growth more strongly than firm debt: the test of \(\beta_{HH} = \beta_F\) rejects at 5% (p = 0.002).</p>
           </details>
         </li>
         <li><span class="part-label">(d)</span> Why cluster by country and by year?
           <details class="answer"><summary>Show answer</summary>
-            <p>The three-year windows of one country overlap, so its errors are correlated over time. Shocks such as 2008 hit many countries in the same year, so errors are also correlated across countries. Ordinary standard errors would likely be too small. One caveat: 30 countries are few clusters.</p>
+            <p>The three-year windows of one country overlap, so its errors are correlated over time. Shocks such as 2008 hit many countries in the same year, so errors are also correlated across countries. Ordinary standard errors would likely be too small.</p>
           </details>
         </li>
       </ol>
@@ -441,11 +441,11 @@
       <ol class="parts">
         <li><span class="part-label">(a)</span> What do country fixed effects control for? Give one omitted variable they remove and one they cannot.
           <details class="answer"><summary>Show answer</summary>
-            <p>They eliminate everything constant over time within a country, such as the legal system, home-ownership culture, and the normal growth rate. However, they cannot remove factors that change over time, like a house-price boom, monetary policy, and a global credit boom.</p>
+            <p>They remove everything that is constant over time within a country, such as the legal system, home-ownership culture and the normal growth rate. They cannot remove factors that change over time, such as a house-price boom, monetary policy or a global credit boom.</p>
           </details>
         </li>
         <li><span class="part-label">(b)</span> House-price growth is a candidate omitted variable. Explain the change from (1) to (2). Is (1) biased toward or away from zero?
-          <p>The sample is 20 countries with 514 observations, all regressions with country fixed effects.</p>
+          <p>The sample is 20 countries with 514 observations; all regressions include country fixed effects and firm debt.</p>
           <div class="table-wrap"><table class="data">
             <thead><tr><th>Regression</th><th>Household debt</th><th>House prices</th></tr></thead>
             <tbody>
@@ -458,13 +458,13 @@
             $$E(\hat\beta_{HH}^{\,short}) = \beta_{HH} + \gamma \cdot b_{P \text{ on } HH}$$
             <p>House-price growth lowers later growth (\(\gamma &lt; 0\)) and rises with household debt (\(b &gt; 0\)), so the bias is negative.</p>
             $$\hat\gamma \cdot \hat b = -0.061 \times 1.033 = -0.063 \approx -0.305 - (-0.243)$$
-            <p>Without house prices, the estimate is clearly too negative: it is biased away from zero by about one fifth. On the other hand, the estimate with house prices of −0.243 is still clearly significant.</p>
+            <p>If house prices are an omitted confounder, (1) is too negative: it is biased away from zero by about one fifth, and −0.243 is still clearly significant. But house prices may also be a mechanism: household debt pushes up house prices, which then lower growth. In that case they are a bad control, and (2) removes part of the true effect. The two estimates therefore bracket the effect rather than one being simply right.</p>
           </details>
         </li>
         <li><span class="part-label">(c)</span> With year fixed effects the estimate goes from −0.337 to −0.221. What is compared now? Should we prefer −0.221?
           <details class="answer"><summary>Show answer</summary>
-            <p>The model with year fixed effects compares countries within the same year, each against its own average, asking: did countries whose household debt rose more than others' grow less afterwards? This removes worldwide shocks including oil crises and 2008.</p>
-            <p>However, it can also remove too much. The authors document a global household debt cycle, and if joint borrowing causes a global slowdown, year effects absorb part of the true effect. Neither number is automatically right, so a range is a good summary.</p>
+            <p>The model with year fixed effects compares countries within the same year, each against its own average: did countries whose household debt rose more than others' grow less afterwards? This removes worldwide shocks such as the oil crises and 2008.</p>
+            <p>However, it can also remove too much. The authors document a global household debt cycle: if borrowing at the same time in many countries causes a global slowdown, year effects absorb part of the true effect. Neither number is automatically right, so a range is a good summary.</p>
           </details>
         </li>
       </ol>
@@ -477,30 +477,30 @@
       <ol class="parts">
         <li><span class="part-label">(a)</span> “Households tend to borrow more when they expect growing income.” What is the sign of the bias? Can this explain the negative estimate?
           <details class="answer"><summary>Show answer</summary>
-            <p>The omitted variable is expected income growth. Households expecting higher incomes in the future tend to take on more debt (\(b &gt; 0\)). Simultaneously, higher expected income growth leads to actual growth, if the expectations are correct (\(\gamma &gt; 0\)).</p>
+            <p>The omitted variable is expected income growth. Households that expect higher income take on more debt (\(b &gt; 0\)). If these expectations are correct, expected income growth also raises later growth (\(\gamma &gt; 0\)).</p>
             $$\gamma \cdot b > 0$$
-            <p>Hence, the resulting bias has a positive sign and pushes the estimate towards or even above zero and cannot explain the negative estimate. The actual negative effect could instead be even stronger. Furthermore, the paper shows that growth expectations tend to be too optimistic at the end of credit booms, suggesting that the economic risks of increasing debt were underestimated.</p>
+            <p>The bias is positive: it pushes the estimate toward zero, or even above it, so it cannot explain the negative estimate. The true effect would be even more negative. The paper also shows that growth forecasts were too optimistic at the end of household debt booms, which suggests that the risks of rising debt were underestimated.</p>
           </details>
         </li>
         <li><span class="part-label">(b)</span> State the two conditions for a valid instrument. Which can be checked, and does it hold?
-          <p>Setup: 12 countries (11 euro members and Denmark). The instrument \(z\) is the change in the government interest-rate spread, 1996–99. The regressor \(x\) is the rise in household debt, 2002–07. The outcome is GDP growth, 2007–10. First stage −11.66 (3.43), F = 11.6, OLS −0.170 (0.040), IV −0.222 (0.048).</p>
+          <p>The analysis covers 12 countries (11 euro members and Denmark). The instrument \(z\) is the change in the government interest-rate spread from 1996 to 1999. The regressor \(x\) is the rise in household debt from 2002 to 2007. The outcome is GDP growth from 2007 to 2010. First stage: −11.66 (3.43), F = 11.6. OLS: −0.170 (0.040). IV: −0.222 (0.048).</p>
           <details class="answer"><summary>Show answer</summary>
-            <p>Relevance can be checked in the first stage:</p>
+            <p>The first condition is relevance, which can be checked in the first stage:</p>
             $$Cov(z_i, x_i) \neq 0$$
-            <p>Countries whose spread fell more borrowed more, and F = 11.6 is just above the rule of thumb of 10. With only 12 countries this is fragile. Lee, McCrary, Moreira and Porter (2022) show that the usual ±1.96 test needs F above about 104.7.</p>
-            <p>Exogeneity cannot be tested:</p>
+            <p>Countries whose spread fell more borrowed more, and F = 11.6 is just above the rule of thumb of 10. With only 12 countries this is fragile. Lee, McCrary, Moreira and Porter (2022) also show that for the usual t-test with critical value ±1.96 to be valid at the 5% level, F must exceed about 104.7.</p>
+            <p>The second condition is exogeneity, which cannot be tested:</p>
             $$Cov(z_i, \varepsilon_i) = 0$$
             <p>It includes the exclusion restriction: the spread affects growth only through household debt.</p>
           </details>
         </li>
-        <li><span class="part-label">(c)</span> The six largest falls in spreads were in Greece, Finland, Denmark, Ireland, Portugal and Spain. Why may exclusion fail, and what is the direction of the bias?
+        <li><span class="part-label">(c)</span> The six largest falls in spreads were in Greece, Finland, Denmark, Ireland, Portugal and Spain. Why might exclusion fail, and what is the sign of the bias?
           $$\text{plim}\,\hat\beta_{IV} = \beta + \frac{Cov(z_i, \varepsilon_i)}{Cov(z_i, x_i)}$$
           <details class="answer"><summary>Show answer</summary>
-            <p>Lower spreads also made borrowing cheaper for governments and firms. Greece, Ireland and Portugal then entered the debt crisis in 2010. These channels can lower growth directly.</p>
-            <p>A large fall means a very negative \(z\), and these countries had other bad shocks (negative \(\varepsilon\)):</p>
+            <p>Lower spreads made borrowing cheaper not only for households but also for governments and firms. These channels can change growth directly, not only through household debt. Greece, Ireland and Portugal, for example, entered the sovereign debt crisis in 2010.</p>
+            <p>A large fall in the spread is a very negative \(z\), and these countries also had other bad shocks (negative \(\varepsilon\)):</p>
             $$Cov(z_i, \varepsilon_i) > 0$$
             $$Cov(z_i, x_i) < 0$$
-            <p>The ratio is negative, so the IV estimate is pushed away from zero. The true effect may be smaller in size than −0.222.</p>
+            <p>The ratio is negative, so the bias is negative: the IV estimate is pushed away from zero, and the negative effect looks stronger than it is. The true effect may be smaller in size than −0.222.</p>
           </details>
         </li>
       </ol>

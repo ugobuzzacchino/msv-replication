@@ -257,4 +257,5 @@ details.answer[open] summary { margin-bottom: 6px; }
   .chart.tall { height: 720px; }
   .topnav a.navlink { font-size: 0.85rem; }
   .question { padding: 18px 16px; }
+  .katex-display > .katex { font-size: 1em; }   /* long exam formulas fit a phone screen */
 }
