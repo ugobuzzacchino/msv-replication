@@ -20,6 +20,7 @@ source("code/03_figures.R")     # Figure 3 -> output/figures/
 source("code/04_iv.R")          # Table 7 (IV) -> output/tables/
 source("code/05_extension.R")   # extension: IMF data to 2025 -> output/tables/
 source("code/06_critical.R")    # critical evaluation: OVB and fixed effects -> output/tables/
+source("code/07_website_data.R") # all numbers of the website (PS4) -> ../Website/data/
 
 # Copy all tables and figures into the report folder, so report.tex can use
 # \input{tables/...} and \includegraphics{figures/...} (also works on Overleaf).

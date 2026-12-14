@@ -8,7 +8,7 @@ Empirical Methods (UZH, HS 2026), Problem Sets 3 and 4. Group: Ugo Buzzacchino, 
 
 1. Open `PS34_replication.Rproj` in RStudio. This sets the working directory to this folder.
 2. First time only: run `00_setup.R` (installs the R packages).
-3. Run `00_master.R`. It runs every script in order, starting from the raw data, and copies all tables and figures to `../Report/tables` and `../Report/figures`.
+3. Run `00_master.R`. It runs every script in order, starting from the raw data, copies all tables and figures to `../Report/tables` and `../Report/figures`, and writes the website data to `../Website/data/` (about one minute more).
 
 ## Folder structure
 
@@ -26,6 +26,7 @@ Replication/
     04_iv.R               Table 7 (IV cases) -> output/tables/
     05_extension.R        extension: same regression on IMF data to 2025 -> output/tables/extension_imf.tex
     06_critical.R         critical evaluation: OVB from house prices, fixed effects -> output/tables/critical_*.tex
+    07_website_data.R     every number of the PS4 website (5,880 regressions) -> ../Website/data/*.js
   data/
     raw/                  authors' data, never modified
     clean/                written by code only

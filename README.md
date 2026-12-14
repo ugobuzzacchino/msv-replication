@@ -10,10 +10,14 @@ Authors' replication package: https://doi.org/10.7910/DVN/FEDKGY (CC0)
 |---|---|---|
 | `Replication/` | Data and R code; run `00_master.R` (see `Replication/README.md`) | PS3: 30 Nov 2026 |
 | `Report/` | Word report (`report.docx`); tables and figures are copied in by `00_master.R` | PS3: 30 Nov 2026 |
-| `Website/` | Interactive website | PS4: 14 Dec 2026 |
+| `Website/` | Interactive website (HTML, CSS, JavaScript; see `Website/README.md`). Its numbers are written by `Replication/code/07_website_data.R` | PS4: 14 Dec 2026 |
 | `Paper/` | Links to the paper and documentation (PDFs not stored in the repo) | |
 
 ## Working together
 - Pull before you start working, commit and push when you stop.
 - Never edit files in `Replication/data/raw/`.
 - Tables and figures come only from the scripts: change the code, rerun `00_master.R`, commit the new outputs.
+
+## Website
+
+Address once published: https://ugobuzzacchino.github.io/msv-replication/ (published from `Website/` by `.github/workflows/pages.yml`). To look at it locally, open `Website/index.html` in a browser.

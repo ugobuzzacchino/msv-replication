@@ -2,7 +2,7 @@
 # 00_setup.R - install the R packages (run once on each computer)
 # =============================================================================
 
-packages <- c("haven", "ggplot2", "sandwich", "lmtest", "AER")
+packages <- c("haven", "ggplot2", "sandwich", "lmtest", "AER", "jsonlite")
 missing  <- packages[!packages %in% rownames(installed.packages())]
 if (length(missing) > 0) install.packages(missing, repos = "https://cloud.r-project.org")
 

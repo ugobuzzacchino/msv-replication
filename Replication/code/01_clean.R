@@ -12,6 +12,7 @@ raw <- read_dta("data/raw/masterdata_annual.dta")
 # Growth and debt changes are in percentage points (100 x log change, % of GDP).
 keep_vars <- c(
   "CountryCode", "countrycode", "c_yr", "year", "Continent",
+  "emergingdummy", # 1 = emerging economy, as classified by the authors (website filter)
   "mainsmp1",      # authors' main-sample flag (1 = in main sample)
   "c_mainsmp",     # country belongs to the main sample of 30 countries
   "lnGDP",         # log real GDP

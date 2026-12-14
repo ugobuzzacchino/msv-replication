@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrow now, slow down later? Household debt and business cycles worldwide</title>
+  <meta name="description" content="An interactive replication of Mian, Sufi and Verner (2017), Household Debt and Business Cycles Worldwide: does a household borrowing boom predict slower growth?">
+
+  <!-- Design of the page -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Libraries, loaded from a public CDN (fixed versions; "integrity" makes the
+       browser refuse a file that was changed). Plotly draws the charts,
+       KaTeX draws the formulas. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+        integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+          integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"
+          integrity="sha384-wQ3lfCxuvLfhHGiSdHF5+e3NZ1zNwEMd8/nII+K7VKChF9llO/OwOcn/aVRkB7az" crossorigin="anonymous"></script>
+
+  <!-- Data: written by Replication/code/07_website_data.R -->
+  <script defer src="data/scatter.js"></script>
+  <script defer src="data/regressions.js"></script>
+  <script defer src="data/whatif.js"></script>
+  <script defer src="data/countries.js"></script>
+  <script defer src="data/robustness.js"></script>
+
+  <!-- Our code: shared helpers, one file per section, then main.js starts everything -->
+  <script defer src="assets/js/helpers.js"></script>
+  <script defer src="assets/js/scatter.js"></script>
+  <script defer src="assets/js/regression.js"></script>
+  <script defer src="assets/js/whatif.js"></script>
+  <script defer src="assets/js/spotlight.js"></script>
+  <script defer src="assets/js/robustness.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+
+<body>
+
+<!-- ======================================================================
+     Menu
+     ====================================================================== -->
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Household debt &amp; recessions</a>
+    <a class="navlink" href="#pattern">1 Pattern</a>
+    <a class="navlink" href="#regression">2 Regression</a>
+    <a class="navlink" href="#whatif">3 What if</a>
+    <a class="navlink" href="#countries">4 Countries</a>
+    <a class="navlink" href="#causal">5 Is it causal?</a>
+    <a class="navlink" href="#questions">6 Test yourself</a>
+  </div>
+</nav>
+
+<!-- ======================================================================
+     Title and paper summary box
+     ====================================================================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Replication project · Empirical Methods · University of Zurich · Autumn 2026</p>
+    <h1>Borrow now, slow down later?</h1>
+    <p class="lead">Before 2008, the countries where households borrowed the most had some of the deepest recessions. Is this a general rule? We replicate and test a study of 30 countries over 50 years.</p>
+    <p class="citation">Based on Atif Mian, Amir Sufi and Emil Verner (2017), <a href="https://doi.org/10.1093/qje/qjx017">“Household Debt and Business Cycles Worldwide”</a>, <i>Quarterly Journal of Economics</i> 132(4), 1755–1817.</p>
+
+    <div class="summary-box" role="region" aria-labelledby="summary-title">
+      <h2 id="summary-title">The paper in one minute</h2>
+      <dl>
+        <dt>Question</dt>
+        <dd>Does a household borrowing boom predict slower growth in the following years?</dd>
+        <dt>Data and method</dt>
+        <dd>30 countries, 1960–2012. Each country is compared with itself: the years after a borrowing boom against its other years.</dd>
+        <dt>Main finding</dt>
+        <dd>Household debt up 10 points of GDP in three years → GDP growth about 3.4 points lower over the next three. Firm debt: no such link.</dd>
+        <dt>Our work</dt>
+        <dd>We replicate the result exactly from the authors' raw data. With IMF data to 2025, the link still holds after 2010 once world-wide shocks such as COVID are removed.</dd>
+        <dt>Caveat</dt>
+        <dd>Household debt clearly <em>predicts</em> slowdowns; that it <em>causes</em> them is less certain (Section 5).</dd>
+      </dl>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="value" style="color:var(--household)">−0.34</div><div class="label">points of growth over 3 years per point of household debt (main estimate)</div></div>
+      <div class="stat"><div class="value" style="color:var(--firm)">−0.04</div><div class="label">the same for firm debt: not significant</div></div>
+      <div class="stat"><div class="value">−0.16</div><div class="label">household debt in 2010–2022 (IMF update, year fixed effects): still significant</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================================================================
+     Section 1: scatter plot
+     ====================================================================== -->
+<section class="block" id="pattern">
+  <div class="wrap">
+    <span class="section-number">1 · THE PATTERN</span>
+    <h2>Borrow today, grow less tomorrow</h2>
+    <p>One dot = one country in one year <i>t</i>. Across: the rise in debt from <i>t</i>−4 to <i>t</i>−1 (points of GDP). Up: GDP growth from <i>t</i> to <i>t</i>+3.</p>
+
+    <div class="controls">
+      <div class="control">
+        <span class="control-label">Debt of</span>
+        <div class="seg" id="scatter-debt" role="group" aria-label="Debt of">
+          <button data-value="hh" aria-pressed="true">Households</button>
+          <button data-value="firm" aria-pressed="false">Firms</button>
+        </div>
+      </div>
+      <div class="control">
+        <span class="control-label">Compare</span>
+        <div class="seg" id="scatter-view" role="group" aria-label="Compare">
+          <button data-value="raw" aria-pressed="true">All dots</button>
+          <button data-value="within" aria-pressed="false">Within each country</button>
+        </div>
+      </div>
+      <div class="control">
+        <span class="control-label">Data</span>
+        <div class="seg" id="scatter-source" role="group" aria-label="Data">
+          <button data-value="paper" aria-pressed="true">Paper (to 2009)</button>
+          <button data-value="imf" aria-pressed="false">IMF update (to 2022)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label class="control-label" for="scatter-region">Countries</label>
+        <select id="scatter-region">
+          <option value="all">All 30 countries</option>
+          <option value="advanced">Advanced economies</option>
+          <option value="emerging">Emerging economies</option>
+        </select>
+      </div>
+      <div class="control">
+        <span class="control-label">Years t</span>
+        <div class="range-pair">
+          <output id="scatter-from-out"></output>
+          <input type="range" id="scatter-from" step="1" aria-label="First year">
+          <input type="range" id="scatter-to" step="1" aria-label="Last year">
+          <output id="scatter-to-out"></output>
+        </div>
+      </div>
+      <div class="control">
+        <label class="control-label" for="scatter-highlight">Highlight</label>
+        <select id="scatter-highlight"></select>
+      </div>
+    </div>
+
+    <div class="chart-card"><div class="chart" id="scatter-chart" role="img" aria-label="Scatter plot of past debt growth against future GDP growth, one dot per country and year"></div></div>
+    <p class="readout" id="scatter-readout" aria-live="polite"></p>
+
+    <h3>What we find</h3>
+    <ul class="try-list">
+      <li><b>Household booms are followed by weaker growth:</b> slope −0.32, so 10 points more debt goes with 3.2 points less growth.</li>
+      <li><b>Firm debt barely matters:</b> slope −0.12 (switch to <i>Firms</i>).</li>
+      <li><b>Not a difference between countries:</b> comparing each country only with itself (<i>Within each country</i> = country fixed effects), the slope gets steeper: −0.37.</li>
+      <li><b>Weaker in the new data:</b> −0.24 within countries with the IMF update to 2022.</li>
+    </ul>
+
+    <details class="econ">
+      <summary>For economists: what exactly is plotted</summary>
+      <p>Growth is \(\Delta_3 y_{i,t+3} = 100\,(\ln Y_{i,t+3} - \ln Y_{i,t})\), real GDP, which is close to the percent change. Debt is \(\Delta_3 d_{i,t-1} = d_{i,t-1} - d_{i,t-4}\), with \(d\) = debt to GDP in percent. The debt window ends before growth is measured. The dots are the regression sample of the paper's Table 3 (695 country-years, \(t\) = 1964–2009) or of our IMF extension (999 country-years, \(t\) = 1979–2022).</p>
+      <p>The line is an OLS fit of \(y\) on \(x\) through the dots shown. In the “within” view both variables are minus their country mean in the selected sample. By the Frisch–Waugh–Lovell theorem, the slope then equals the coefficient of a regression with country fixed effects: −0.366 for household debt and −0.098 for firm debt (Table 3, columns 2 and 3). The main specification, which uses both kinds of debt at once, is in Section 2.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Section 2: regression table
+     ====================================================================== -->
+<section class="block" id="regression">
+  <div class="wrap">
+    <span class="section-number">2 · THE SIZE OF THE EFFECT</span>
+    <h2>How strong is the link? Build your own regression</h2>
+    <p>Left: the paper's main result. Right: the same regression with your options (all 5,880 versions estimated in R).</p>
+
+    <div class="controls">
+      <div class="control">
+        <span class="control-label">Data</span>
+        <div class="seg" id="reg-source" role="group" aria-label="Data">
+          <button data-value="paper" aria-pressed="true">Paper (BIS)</button>
+          <button data-value="imf" aria-pressed="false">IMF update</button>
+        </div>
+      </div>
+      <div class="control">
+        <label class="control-label" for="reg-period">Years t</label>
+        <select id="reg-period"></select>
+      </div>
+      <div class="control">
+        <label class="control-label" for="reg-region">Countries</label>
+        <select id="reg-region">
+          <option value="all">All 30 countries</option>
+          <option value="advanced">Advanced economies</option>
+          <option value="emerging">Emerging economies</option>
+        </select>
+      </div>
+      <div class="control">
+        <label class="control-label" for="reg-drop">Leave out</label>
+        <select id="reg-drop"></select>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <span class="control-label">Compare</span>
+        <div class="checks">
+          <label><input type="checkbox" id="reg-fe-country"> within each country</label>
+          <label><input type="checkbox" id="reg-fe-year"> within each year</label>
+        </div>
+      </div>
+      <div class="control">
+        <span class="control-label">Hold constant</span>
+        <div class="checks">
+          <label><input type="checkbox" id="reg-firm"> firm debt</label>
+        </div>
+      </div>
+      <div class="control">
+        <label class="control-label" for="reg-hp">House prices</label>
+        <select id="reg-hp">
+          <option value="0">Not used (all countries)</option>
+          <option value="1">Only countries with house-price data</option>
+          <option value="2">Same countries, hold house prices constant</option>
+        </select>
+        <span class="note" id="reg-hp-note" hidden>Not available in the IMF data.</span>
+      </div>
+      <div class="control">
+        <button class="btn" id="reg-reset" type="button">Back to the paper's version</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="table-wrap" id="reg-table" aria-live="polite"></div>
+        <p class="note">Coefficients with standard errors in parentheses, clustered by country and by year. ** p &lt; 0.01, * p &lt; 0.05. Shaded cells differ from the paper's version.</p>
+      </div>
+      <div>
+        <p class="readout" id="reg-sentence" aria-live="polite" style="margin-top:0"></p>
+        <h3>What we find</h3>
+        <ul class="try-list">
+          <li><b>Survives world-wide shocks:</b> with year fixed effects −0.221, still significant at 1%.</li>
+          <li><b>No single country drives it:</b> leaving any one out, the estimate stays between −0.37 and −0.31.</li>
+          <li><b>House prices explain about a fifth:</b> −0.305 → −0.243 on the same 20 countries.</li>
+          <li><b>After 2010 (IMF):</b> −0.150 and not significant; with year fixed effects −0.161 and significant.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="econ">
+      <summary>For economists: the regression</summary>
+      <p>The paper's main specification (Table 3, column 4) is, for country \(i\) and year \(t\):</p>
+      $$\Delta_3 y_{i,t+3} = \alpha_i + \beta_{HH}\,\Delta_3 d^{HH}_{i,t-1} + \beta_{F}\,\Delta_3 d^{F}_{i,t-1} + \varepsilon_{it}$$
+      <p>“Within each country” adds the country fixed effects \(\alpha_i\); “within each year” adds year fixed effects \(\delta_t\). Fixed effects enter as dummy variables. Standard errors are clustered two-way, by country and by year, without small-sample correction, as in the authors' Stata code. This reproduces the published numbers exactly. The house-price option adds \(\Delta_3 \ln P^{Housing}_{i,t-1}\), which exists for 20 countries; option 2 is the version without the control on the same sample, so the two can be compared fairly. The 95% interval is \(\hat\beta \pm 1.96\,SE\). Every combination with enough data (5,880 regressions) is estimated by <code>Replication/code/07_website_data.R</code>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Section 3: what-if slider
+     ====================================================================== -->
+<section class="block" id="whatif">
+  <div class="wrap">
+    <span class="section-number">3 · WHAT IT MEANS</span>
+    <h2>What would a household borrowing boom mean?</h2>
+    <p>Pick a debt rise or a real boom. Bars: predicted growth over the next three years compared with the country's normal growth, with 95% intervals.</p>
+
+    <div class="controls">
+      <div class="control" style="min-width:min(420px,100%)">
+        <label class="control-label" for="whatif-slider">Rise in household debt: <output id="whatif-value"></output> points of GDP</label>
+        <input type="range" id="whatif-slider" min="0" step="0.1">
+      </div>
+    </div>
+    <div class="controls" id="whatif-episodes" aria-label="Real household debt booms"></div>
+
+    <div class="chart-card"><div class="chart short" id="whatif-chart" role="img" aria-label="Predicted change in growth for the chosen debt rise, three estimates"></div></div>
+    <p class="readout" id="whatif-readout" aria-live="polite"></p>
+    <p class="readout" id="whatif-episode" aria-live="polite"></p>
+    <p class="note">An average over many booms, not a forecast for one country (compare Australia).</p>
+
+    <details class="econ">
+      <summary>For economists: how the bars are computed</summary>
+      <p>For a debt rise \(\Delta d\), the predicted gap is \(\hat\beta_{HH}\,\Delta d\), with 95% interval \((\hat\beta_{HH} \pm 1.96\,SE)\,\Delta d\), holding firm debt constant. Because the regressions include country fixed effects, the gap is relative to the country's own average growth. The three estimates are: the main result (−0.337), the same regression with year fixed effects (−0.221), and our IMF update for 2010–2022 with country and year fixed effects (−0.161). The buttons use the debt change from <i>t</i>−4 to <i>t</i>−1 in the paper data.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Section 4: country stories
+     ====================================================================== -->
+<section class="block" id="countries">
+  <div class="wrap">
+    <span class="section-number">4 · COUNTRY STORIES</span>
+    <h2>One dot at a time: the story of each country</h2>
+    <p>Orange area: the debt build-up from <i>t</i>−4 to <i>t</i>−1. Dark bars: growth in the three years after <i>t</i>.</p>
+
+    <div class="controls">
+      <div class="control">
+        <label class="control-label" for="spot-country">Country</label>
+        <select id="spot-country"></select>
+      </div>
+      <div class="control">
+        <span class="control-label">Data</span>
+        <div class="seg" id="spot-source" role="group" aria-label="Data">
+          <button data-value="paper" aria-pressed="true">Paper (to 2012)</button>
+          <button data-value="imf" aria-pressed="false">IMF update (to 2025)</button>
+        </div>
+      </div>
+      <div class="control" style="min-width:min(300px,100%)">
+        <label class="control-label" for="spot-year">Year t: <output id="spot-year-out"></output></label>
+        <input type="range" id="spot-year" step="1">
+      </div>
+      <div class="control">
+        <button class="btn" id="spot-max" type="button">Go to the biggest boom</button>
+      </div>
+    </div>
+
+    <div class="chart-card"><div class="chart" id="spot-chart" style="height:520px" role="img" aria-label="Debt to GDP and GDP growth over time for the chosen country"></div></div>
+    <p class="readout" id="spot-readout" aria-live="polite"></p>
+
+    <h3>What we find</h3>
+    <ul class="try-list">
+      <li><b>Booms before crises:</b> Ireland 2007 (debt +35 → growth −9.9%), Greece 2008 (+20 → −15.4%), Thailand 1995 (+15 → −6.7%).</li>
+      <li><b>Exceptions:</b> Australia 2005 (+22 → +10.4%) and South Korea 2003 (+19 → +13.4%). The link is an average, not a law.</li>
+    </ul>
+
+    <details class="econ">
+      <summary>For economists: data notes</summary>
+      <p>Paper data: household and non-financial firm debt to GDP (mostly from the BIS) and real GDP from the authors' file; the growth bars are \(100\,\Delta \ln Y\), so the three dark bars add up exactly to the growth in the read-out. IMF update: debt from the IMF Global Debt Database (loans and debt securities, September 2025 release), growth from the World Economic Outlook (October 2026, actual data up to 2025). The bars show the published growth rates in percent, so their sum is slightly larger than the log growth in the read-out. The two sources agree closely for most countries; small level differences come from different definitions.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Section 5: robustness and causality
+     ====================================================================== -->
+<section class="block" id="causal">
+  <div class="wrap">
+    <span class="section-number">5 · IS IT CAUSAL?</span>
+    <h2>Does the link survive tough tests?</h2>
+    <p>Each row is one regression: dot = estimate, line = 95% interval. Left of zero: more household debt, less growth later.</p>
+
+    <div class="controls">
+      <div class="control">
+        <span class="control-label">Show</span>
+        <div class="seg" id="rob-var" role="group" aria-label="Show">
+          <button data-value="hh" aria-pressed="true">Household debt</button>
+          <button data-value="firm" aria-pressed="false">Firm debt</button>
+          <button data-value="both" aria-pressed="false">Both</button>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card"><div class="chart tall" id="rob-chart" role="img" aria-label="Coefficient plot: the household debt estimate under twenty different tests"></div></div>
+    <p class="readout"><strong>All 20 household estimates are negative</strong> (−0.15 to −0.36); only two intervals cross zero. <strong>Firm debt is never significant.</strong></p>
+    <details class="econ">
+      <summary>Show all numbers as a table</summary>
+      <div class="table-wrap" id="rob-table"></div>
+    </details>
+
+    <h3>Could something else explain it?</h3>
+    <div class="cards">
+      <div class="card">
+        <h3>House prices?</h3>
+        <p>Holding them constant: −0.305 → −0.243. They explain about a fifth; the rest remains.</p>
+      </div>
+      <div class="card">
+        <h3>World-wide shocks?</h3>
+        <p>Year fixed effects: −0.337 → −0.221, still significant. They may also remove part of a real global debt cycle.</p>
+      </div>
+      <div class="card">
+        <h3>Expected income growth?</h3>
+        <p>Borrowing on expected higher income would push the estimate toward zero, not create it. Forecasters also missed the slowdowns.</p>
+      </div>
+      <div class="card">
+        <h3>Natural experiment (IV)</h3>
+        <p>Euro-convergence instrument: −0.222 (12 countries, F = 11.6). Close to OLS, but a small sample and a debatable exclusion restriction.</p>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <p><strong>Our verdict.</strong> Household debt booms reliably <em>predict</em> slower growth, with an effect between about −0.22 and −0.34. That they <em>cause</em> it is suggestive, not proven: it rests on two small natural experiments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     Section 6: exam-style questions
+     ====================================================================== -->
+<section class="block" id="questions">
+  <div class="wrap">
+    <span class="section-number">6 · TEST YOURSELF</span>
+    <h2>Three exam-style questions</h2>
+    <p>In the style of the Empirical Methods exam, from easy to hard.</p>
+
+    <!-- Question 1 -->
+    <article class="question">
+      <span class="level">Question 1 · warm-up</span>
+      <h3>Reading the main result</h3>
+      <p>For country \(i\) and year \(t\), the authors estimate</p>
+      $$\Delta_3 y_{i,t+3} = \alpha_i + \beta_{HH}\,\Delta_3 d^{HH}_{i,t-1} + \beta_{F}\,\Delta_3 d^{F}_{i,t-1} + \varepsilon_{it}$$
+      <p>where \(\Delta_3 y_{i,t+3}\) is real GDP growth from \(t\) to \(t+3\) (in percent), \(\Delta_3 d^{HH}_{i,t-1}\) and \(\Delta_3 d^{F}_{i,t-1}\) are the changes in household and firm debt to GDP from \(t-4\) to \(t-1\) (in percentage points), and \(\alpha_i\) are country fixed effects. Standard errors are clustered by country and by year.</p>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th></th><th>Estimate</th><th>Standard error</th></tr></thead>
+        <tbody>
+          <tr><td>\(\hat\beta_{HH}\)</td><td>−0.337</td><td>0.078</td></tr>
+          <tr><td>\(\hat\beta_{F}\)</td><td>−0.041</td><td>0.035</td></tr>
+          <tr><td colspan="3">695 observations, 30 countries. In the sample, the standard deviation of \(\Delta_3 d^{HH}\) is 6.2 points and the mean of \(\Delta_3 y\) is 8.4%.</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="parts">
+        <li><span class="part-label">(a)</span> Interpret \(\hat\beta_{HH}\) in one sentence. Is it statistically significant at the 5% level?
+          <details class="answer"><summary>Show answer</summary>
+            <p>Holding the firm-debt change and the country's average growth constant, a 1 point larger rise in household debt to GDP from \(t-4\) to \(t-1\) goes with 0.34 points lower GDP growth from \(t\) to \(t+3\). The t-statistic is</p>
+            $$t = \frac{-0.337}{0.078} \approx -4.3$$
+            <p>so \(|t| > 1.96\): significant at 5% (and at 1%).</p>
+          </details>
+        </li>
+        <li><span class="part-label">(b)</span> Is the effect economically large?
+          <details class="answer"><summary>Show answer</summary>
+            <p>Yes. A one-standard-deviation rise in household debt predicts</p>
+            $$-0.337 \times 6.2 \approx -2.1 \text{ points}$$
+            <p>of three-year growth, about a quarter of the average three-year growth of 8.4%. For a large boom like Ireland's (+35 points), the prediction is about −11.8 points.</p>
+          </details>
+        </li>
+        <li><span class="part-label">(c)</span> \(\hat\beta_{F}\) is small and not significant. Does this show that firm debt does not matter for future growth?
+          <details class="answer"><summary>Show answer</summary>
+            <p>No. “Not significant” does not mean “zero”. The 95% interval is</p>
+            $$-0.041 \pm 1.96 \times 0.035 = [-0.11,\ 0.03]$$
+            <p>which still allows small negative effects. What the data do show is that household debt predicts growth more strongly than firm debt: the test of \(\beta_{HH} = \beta_F\) rejects with a p-value of 0.002.</p>
+          </details>
+        </li>
+        <li><span class="part-label">(d)</span> Why do the authors cluster the standard errors by country <em>and</em> by year?
+          <details class="answer"><summary>Show answer</summary>
+            <p>Two reasons. The three-year windows of the same country overlap, so its errors are correlated over time (serial correlation). And shocks such as 2008 hit all countries in the same year, so errors are correlated across countries. Ordinary standard errors would be too small. Two-way clustering allows both kinds of correlation. One caveat: with only 30 countries, there are few clusters.</p>
+          </details>
+        </li>
+      </ol>
+    </article>
+
+    <!-- Question 2 -->
+    <article class="question">
+      <span class="level">Question 2 · medium</span>
+      <h3>Fixed effects and omitted variables</h3>
+      <ol class="parts">
+        <li><span class="part-label">(a)</span> What do the country fixed effects \(\alpha_i\) control for? Give one omitted variable they remove and one they cannot remove.
+          <details class="answer"><summary>Show answer</summary>
+            <p>They remove everything that is constant over time within a country, for example its legal system, its culture of home ownership or its normal growth rate. They cannot remove factors that change over time, for example a house-price boom, a change in monetary policy or a world-wide credit boom.</p>
+          </details>
+        </li>
+        <li><span class="part-label">(b)</span> House-price growth is a candidate omitted variable. On the 20 countries with house-price data (514 observations), all with country fixed effects:
+          <div class="table-wrap"><table class="data">
+            <thead><tr><th>Regression</th><th>Dependent variable</th><th>Coefficient on \(\Delta_3 d^{HH}\)</th><th>Coefficient on house prices</th></tr></thead>
+            <tbody>
+              <tr><td>(1) without house prices</td><td>growth</td><td>−0.305 (0.078)</td><td></td></tr>
+              <tr><td>(2) with house prices</td><td>growth</td><td>−0.243 (0.066)</td><td>−0.061 (0.022)</td></tr>
+              <tr><td>(3) auxiliary</td><td>house-price growth</td><td>1.033 (0.333)</td><td></td></tr>
+            </tbody>
+          </table></div>
+          Use the omitted variable bias formula to explain the change from (1) to (2). Is the estimate in (1) biased toward zero or away from zero?
+          <details class="answer"><summary>Show answer</summary>
+            <p>The formula for the short regression (1) is</p>
+            $$E(\hat\beta_{HH}^{\,short}) = \beta_{HH} + \gamma \cdot b_{P \text{ on } HH}$$
+            <p>House-price growth lowers later growth (\(\hat\gamma = -0.061 < 0\)) and rises together with household debt (\(\hat b = 1.033 > 0\)), so the bias is negative:</p>
+            $$\hat\gamma \cdot \hat b = -0.061 \times 1.033 = -0.063 = -0.305 - (-0.243)$$
+            <p>Without house prices, the estimate is too negative: biased <em>away from</em> zero, by about one fifth. The corrected estimate (−0.243) is still clearly significant.</p>
+          </details>
+        </li>
+        <li><span class="part-label">(c)</span> Adding year fixed effects changes \(\hat\beta_{HH}\) from −0.337 to −0.221. Which comparison does the model make now? Should we simply prefer −0.221?
+          <details class="answer"><summary>Show answer</summary>
+            <p>With country and year fixed effects, \(\beta_{HH}\) only uses differences between countries in the same year, each measured against its own average: did countries whose household debt rose more than other countries' debt in that year grow less afterwards? This removes world-wide shocks (oil crises, 2008, COVID) that could create a false link.</p>
+            <p>But it can also remove too much. The authors document a <em>global</em> household debt cycle: if many countries borrow at the same time and this together causes a global slowdown, year fixed effects absorb that part of the true effect. So neither number is automatically right: −0.337 may include global confounders, −0.221 may miss global effects. A fair summary is a range.</p>
+          </details>
+        </li>
+      </ol>
+    </article>
+
+    <!-- Question 3 -->
+    <article class="question">
+      <span class="level">Question 3 · hard</span>
+      <h3>Is it causal? Expectations and a natural experiment</h3>
+      <ol class="parts">
+        <li><span class="part-label">(a)</span> A critic says: “Households borrow more when they expect their income to grow.” If this were true, what is the sign of the bias in \(\hat\beta_{HH}\)? Can this story explain the negative estimate?
+          <details class="answer"><summary>Show answer</summary>
+            <p>The omitted variable is expected income growth. It rises with borrowing (\(b > 0\)) and, if expectations are correct, raises actual later growth (\(\gamma > 0\)). The bias \(\gamma \cdot b\) is positive: it pushes the estimate toward zero or above. So this story cannot create the negative estimate. If it is present, the true effect is even more negative. The paper adds that forecasters predicted too much growth at the end of household debt booms, which suggests overly optimistic expectations rather than correct ones.</p>
+          </details>
+        </li>
+        <li><span class="part-label">(b)</span> The authors' Eurozone IV uses 12 countries (11 euro members and Denmark, whose currency is pegged to the euro). The instrument \(z_i\) is the change in the country's government interest-rate spread from 1996 to 1999, when markets started to price in the euro. The endogenous variable \(x_i\) is the rise in household debt to GDP from 2002 to 2007, and the outcome is GDP growth from 2007 to 2010. Results: first stage \(\hat\pi = -11.66\) (3.43), F-statistic 11.6; OLS −0.170 (0.040); IV −0.222 (0.048). State the two conditions for a valid instrument. Which one can we check with data, and does it hold here?
+          <details class="answer"><summary>Show answer</summary>
+            <p><b>IV2 (Instrument Relevance):</b> \(Cov(z_i, x_i) \neq 0\). This can be checked in the first stage. Countries whose spread fell more later borrowed more: \(\hat\pi\) is negative and significant, and F = 11.6 is just above the rule of thumb of 10. But there are only 12 countries, and Lee, McCrary, Moreira and Porter (2022) show that the usual ±1.96 t-test needs F above about 104.7. So the IV standard error is too optimistic; tF or Anderson–Rubin intervals would be wider.</p>
+            <p><b>IV1 (Instrument Exogeneity):</b> \(Cov(z_i, \varepsilon_i) = 0\), which includes the exclusion restriction: the spread affects growth only through household debt. This cannot be tested; we can only argue about it.</p>
+          </details>
+        </li>
+        <li><span class="part-label">(c)</span> The six largest falls in spreads were in Greece, Finland, Denmark, Ireland, Portugal and Spain. Explain why the exclusion restriction may fail, and use
+          $$\text{plim}\,\hat\beta_{IV} = \beta + \frac{Cov(z_i, \varepsilon_i)}{Cov(z_i, x_i)}$$
+          to find the direction of the bias.
+          <details class="answer"><summary>Show answer</summary>
+            <p>Lower spreads made borrowing cheaper for governments and firms too, not only for households. Several of these countries (Greece, Ireland, Portugal) entered the euro-area debt crisis in 2010. Both channels can lower growth in 2007–2010 directly, not through household debt.</p>
+            <p>A large fall means a very negative \(z_i\), and these countries had bad other shocks (negative \(\varepsilon_i\)), so \(Cov(z_i, \varepsilon_i) > 0\). The first stage gives \(Cov(z_i, x_i) < 0\). The ratio is negative: the IV estimate is pushed down, away from zero. The true effect may be smaller in size than −0.222.</p>
+          </details>
+        </li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================================================================
+     Footer: who we are, data, code
+     ====================================================================== -->
+<footer>
+  <div class="wrap">
+    <h2>About this project</h2>
+    <div class="footer-grid">
+      <div>
+        <h3>Who we are</h3>
+        <p>Ugo Buzzacchino, Emanuele Borsellino and Maxime Hausbacher, master students at the University of Zurich. We built this site for the course Empirical Methods (autumn 2026) after replicating the paper in a written report.</p>
+      </div>
+      <div>
+        <h3>Data and code</h3>
+        <p>All code, data and this website: <a href="https://github.com/ugobuzzacchino/msv-replication">github.com/ugobuzzacchino/msv-replication</a>. Run <code>Replication/00_master.R</code> to rebuild every number on this page.</p>
+        <p>Sources: the authors' replication package (<a href="https://doi.org/10.7910/DVN/FEDKGY">Harvard Dataverse</a>), the <a href="https://www.imf.org/external/datamapper/datasets/GDD">IMF Global Debt Database</a> and the <a href="https://www.imf.org/external/datamapper/">IMF World Economic Outlook</a>.</p>
+      </div>
+      <div>
+        <h3>How we used AI</h3>
+        <p>As the course encourages for this part, we used an AI assistant (Claude) to help write the code of this website. Every number on the page comes from our R code, and we checked the text against our results.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
